@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Wallet App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --safe-top: env(safe-area-inset-top); --safe-bottom: env(safe-area-inset-bottom); }
+        body { background-color: #0d0d12; color: white; font-family: 'Inter', sans-serif; overflow: hidden; position: fixed; width: 100%; height: 100%; }
+        #splash-screen { position: fixed; inset: 0; background-color: #0d0d12; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.6s ease-out; }
+        .loader { width: 35px; height: 35px; border: 3px solid #1a1a20; border-top: 3px solid #7c66ee; border-radius: 50%; animation: spin 0.8s linear infinite; margin-top: 24px; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        .card-bg { background-color: #1a1a20; }
+        .market-bars { display: flex; align-items: flex-end; gap: 3px; height: 18px; margin-bottom: 4px; }
+        .bar-item { width: 3px; background-color: #6b7280; border-radius: 1px; }
+        .bar-1 { height: 40%; } .bar-2 { height: 100%; } .bar-3 { height: 70%; }
+    </style>
+</head>
+<body class="flex flex-col">
+
+    <div id="splash-screen">
+        <i class="fa-solid fa-hexagon-nodes text-6xl text-[#7c66ee]"></i>
+        <div class="loader"></div>
+    </div>
+
+    <div id="main-ui" class="flex flex-col h-full w-full px-5 opacity-0 transition-opacity duration-1000" style="padding-top: var(--safe-top);">
+        <header class="flex justify-between items-center py-4 mt-2">
+            <i class="fa-solid fa-hexagon-nodes text-xl text-gray-300"></i>
+            <div class="flex items-center gap-1 font-bold">Wallet02-M5Y <i class="fa-solid fa-chevron-down text-[10px] text-gray-500"></i></div>
+            <i class="fa-solid fa-expand text-xl text-gray-300"></i>
+        </header>
+
+        <div class="flex mb-6 border-b border-gray-900 font-bold">
+            <div class="flex-1 text-center py-2 text-xl border-b-2 border-[#7c66ee]">Coin</div>
+            <div class="flex-1 text-center py-2 text-xl text-gray-500">NFT</div>
+        </div>
+
+        <div class="text-center mb-8">
+            <div class="text-gray-400 text-sm font-semibold mb-1">Balance <i class="fa-regular fa-eye text-xs"></i></div>
+            <h1 id="main-balance" class="text-[38px] font-extrabold tracking-tight">$0.00</h1>
+            <div class="text-gray-400 font-semibold text-lg">0.009782 BTC</div>
+            <div class="text-[#22c55e] text-sm mt-1 font-bold">Today +$10,814.42 ▲ 0.25%</div>
+        </div>
+
+        <div class="grid grid-cols-5 gap-1 mb-8">
+            <div class="flex flex-col items-center gap-2"><div class="w-14 h-14 rounded-full bg-zinc-800 flex items-center justify-center text-xl"><i class="fa-solid fa-arrow-up"></i></div><span class="text-[11px] font-bold">Send</span></div>
+            <div class="flex flex-col items-center gap-2"><div class="w-14 h-14 rounded-full bg-zinc-800 flex items-center justify-center text-xl"><i class="fa-solid fa-arrow-down"></i></div><span class="text-[11px] font-bold">Rece...</span></div>
+            <div class="flex flex-col items-center gap-2 text-gray-400"><div class="w-14 h-14 rounded-full bg-zinc-800 flex items-center justify-center text-xl"><i class="fa-solid fa-wallet"></i></div><span class="text-[11px] font-bold">Buy</span></div>
+            <div class="flex flex-col items-center gap-2 text-gray-400"><div class="w-14 h-14 rounded-full bg-zinc-800 flex items-center justify-center text-xl"><i class="fa-solid fa-box-archive"></i></div><span class="text-[11px] font-bold">SFPI...</span></div>
+            <div class="flex flex-col items-center gap-2"><div class="w-14 h-14 rounded-full bg-zinc-800 flex items-center justify-center text-xl"><i class="fa-solid fa-ellipsis"></i></div><span class="text-[11px] font-bold">More</span></div>
+        </div>
+
+        <div class="card-bg rounded-2xl p-4 flex items-center gap-3">
+            <div class="w-11 h-11 bg-[#14f195] rounded-full flex items-center justify-center p-2.5 flex-shrink-0">
+                <img src="https://cryptologos.cc/logos/solana-sol-logo.png" alt="SOL">
+            </div>
+            <div class="flex-1 min-w-0">
+                <div class="flex justify-between items-center mb-1">
+                    <span class="font-bold text-gray-300 text-sm">SOL (Solana)</span>
+                    <span class="font-bold text-sm">5.0746104</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <div class="text-[12px] font-bold text-gray-400">$854,564.74 <span class="text-[#22c55e]">+0.25%</span></div>
+                    <div id="card-balance" class="text-[18px] font-bold tracking-tight">$0.00</div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="mt-auto flex justify-around items-center border-t border-gray-900 bg-[#0d0d12] w-full" 
+                style="padding-bottom: calc(var(--safe-bottom) + 15px); padding-top: 15px;">
+            <div class="flex flex-col items-center text-[#22c55e]"><i class="fa-solid fa-wallet text-2xl mb-1"></i><span class="text-[10px] font-bold">Wallet</span></div>
+            <div class="flex flex-col items-center text-gray-500"><div class="market-bars"><div class="bar-item bar-1"></div><div class="bar-item bar-2"></div><div class="bar-item bar-3"></div></div><span class="text-[10px] font-bold">Market</span></div>
+            <div class="flex flex-col items-center text-gray-500"><i class="fa-solid fa-border-all text-2xl mb-1"></i><span class="text-[10px] font-bold">Explore</span></div>
+        </footer>
+    </div>
+
+    <script>
+        const targetValue = 4336583.23;
+        
+        function animateValue(obj, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const current = progress * (end - start) + start;
+                obj.innerHTML = "$" + current.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+                if (progress < 1) { window.requestAnimationFrame(step); }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('splash-screen').style.opacity = '0';
+                document.getElementById('main-ui').style.opacity = '1';
+                setTimeout(() => {
+                    document.getElementById('splash-screen').style.display = 'none';
+                    animateValue(document.getElementById('main-balance'), 0, targetValue, 1500);
+                    animateValue(document.getElementById('card-balance'), 0, targetValue, 1500);
+                }, 600);
+            }, 1200);
+        });
+    </script>
+</body>
+</html>
